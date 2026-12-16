@@ -22,7 +22,7 @@
 		{
 			parent::__construct($caption);
 			$this->setRequired(FALSE);
-			$this->addRule([__CLASS__, 'validateColor'], $errorMessage);
+			$this->addRule(self::class . '::validateColor', $errorMessage);
 		}
 
 

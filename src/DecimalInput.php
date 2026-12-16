@@ -28,7 +28,7 @@
 		{
 			parent::__construct($caption);
 			$this->setRequired(FALSE);
-			$this->addRule([__CLASS__, 'validateValue'], $errorMessage);
+			$this->addRule(self::class . '::validateValue', $errorMessage);
 
 			$this->places = $places;
 		}

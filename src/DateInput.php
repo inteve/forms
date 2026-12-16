@@ -30,7 +30,7 @@
 		{
 			parent::__construct($caption);
 			$this->setRequired(FALSE);
-			$this->addRule([__CLASS__, 'validateDate'], $errorMessage);
+			$this->addRule(self::class . '::validateDate', $errorMessage);
 		}
 
 
