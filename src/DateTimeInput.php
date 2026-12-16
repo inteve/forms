@@ -37,7 +37,7 @@
 		{
 			parent::__construct($caption);
 			$this->setRequired(FALSE);
-			$this->addRule([__CLASS__, 'validateInput'], $errorMessage);
+			$this->addRule(self::class . '::validateInput', $errorMessage);
 			$this->timezone = ($timezone instanceof \DateTimeZone || $timezone === NULL) ? $timezone : new \DateTimeZone($timezone);
 		}
 
@@ -158,12 +158,8 @@
 		}
 
 
-		public static function validateInput(Nette\Forms\Control $control): bool
+		public static function validateInput(self $control): bool
 		{
-			if (!($control instanceof self)) {
-				throw new InvalidArgumentException('Control must be instance of ' . self::class . '.');
-			}
-
 			return $control->isValid;
 		}
 	}

@@ -22,7 +22,7 @@
 		{
 			parent::__construct($caption);
 			$this->setRequired(FALSE);
-			$this->addRule([__CLASS__, 'validateColor'], $errorMessage);
+			$this->addRule(self::class . '::validateColor', $errorMessage);
 		}
 
 
@@ -88,12 +88,8 @@
 		}
 
 
-		public static function validateColor(Nette\Forms\Control $control): bool
+		public static function validateColor(self $control): bool
 		{
-			if (!($control instanceof self)) {
-				throw new InvalidArgumentException('Control must be instance of ' . self::class . '.');
-			}
-
 			return $control->color !== NULL;
 		}
 	}

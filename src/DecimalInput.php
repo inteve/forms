@@ -28,7 +28,7 @@
 		{
 			parent::__construct($caption);
 			$this->setRequired(FALSE);
-			$this->addRule([__CLASS__, 'validateValue'], $errorMessage);
+			$this->addRule(self::class . '::validateValue', $errorMessage);
 
 			$this->places = $places;
 		}
@@ -102,12 +102,8 @@
 		}
 
 
-		public static function validateValue(Nette\Forms\Control $control): bool
+		public static function validateValue(self $control): bool
 		{
-			if (!($control instanceof self)) {
-				throw new InvalidArgumentException('Control must be instance of ' . self::class . '.');
-			}
-
 			return $control->isValid;
 		}
 	}

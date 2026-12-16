@@ -31,7 +31,7 @@
 		{
 			parent::__construct($caption);
 			$this->setRequired(FALSE);
-			$this->addRule([__CLASS__, 'validateTime'], $errorMessage);
+			$this->addRule(self::class . '::validateTime', $errorMessage);
 		}
 
 
@@ -116,12 +116,8 @@
 		}
 
 
-		public static function validateTime(Nette\Forms\Control $control): bool
+		public static function validateTime(self $control): bool
 		{
-			if (!($control instanceof self)) {
-				throw new InvalidArgumentException('Control must be instance of ' . self::class . '.');
-			}
-
 			if ($control->hour !== NULL && $control->minute !== NULL) {
 				if ($control->hour < 0 || $control->hour > 23) {
 					return FALSE;
