@@ -120,8 +120,12 @@
 		}
 
 
-		public static function validateDate(self $control): bool
+		public static function validateDate(Nette\Forms\Control $control): bool
 		{
+			if (!($control instanceof self)) {
+				throw new InvalidArgumentException('Control must be instance of ' . self::class . '.');
+			}
+
 			if ($control->year !== NULL && $control->month !== NULL && $control->day !== NULL) {
 				return checkdate($control->month, $control->day, $control->year);
 			}

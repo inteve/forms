@@ -158,8 +158,12 @@
 		}
 
 
-		public static function validateInput(self $control): bool
+		public static function validateInput(Nette\Forms\Control $control): bool
 		{
+			if (!($control instanceof self)) {
+				throw new InvalidArgumentException('Control must be instance of ' . self::class . '.');
+			}
+
 			return $control->isValid;
 		}
 	}
